@@ -68,7 +68,7 @@ git status
 
 # Relier le CSS à index.html
 git status
-sed -i '' 's|</head>|    <link rel="stylesheet" href="css/style.css">\n</head>|' index.html
+sed -i 's|</head>|    <link rel="stylesheet" href="css/style.css">\n</head>|' index.html
 git status
 
 # Faire un seul commit pour les deux modifications
@@ -279,7 +279,8 @@ git status
 git push origin v0.1.0
 
 # Vérifier le tag
-git tag
+
+
 
 # 5. Vérifier les commits
 git lg
