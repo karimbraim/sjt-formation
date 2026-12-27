@@ -11,10 +11,24 @@ console.log('Bienvenue');
 printTotal(50);
 console.log('Au revoir');
 
-// // Ordre : 1, 5, 10, 11, 6, 2, 7, 12
-// Les lignes 1 et 5 servent à préparer les fonctions. Leur contenu ne se lance pas encore.
-// La ligne 10 affiche « Bienvenue ».
-// La ligne 11 lance printTotal avec la valeur 50.
-// La ligne 6 appelle applyDiscount, donc la ligne 2 s'exécute pour enlever 10 à 50.
-// La ligne 7 affiche le résultat : 40 €.
-// La ligne 12 affiche « Au revoir ».
+
+// ORDRE D'EXÉCUTION :
+//
+// 1 → Déclaration de applyDiscount
+// 5 → Déclaration de printTotal
+// 10 → Affichage de "Bienvenue"
+// 11 → Appel de printTotal(50)
+// 6 → Appel de applyDiscount(amount)
+// 2 → Calcul du montant avec une réduction de 10 €
+// 7 → Affichage du total
+// 12 → Affichage de "Au revoir"
+//
+// EXPLICATION :
+//
+// Les lignes 1 et 5 correspondent à des déclarations de fonctions.
+// JavaScript les connaît avant leur appel, mais leur contenu
+// n'est pas exécuté à ce moment-là.
+//
+// La ligne 2 s'exécute après la ligne 6 car la ligne 6 appelle
+// applyDiscount(). JavaScript entre alors dans cette fonction
+// et exécute son return situé à la ligne 2.
