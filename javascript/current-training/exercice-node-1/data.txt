@@ -1,2 +1,0 @@
-node.js execute du javascript en dehors du navigateur !
-il peut lire et écrire des fichier
