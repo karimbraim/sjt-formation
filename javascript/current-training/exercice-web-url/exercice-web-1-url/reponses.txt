@@ -1,0 +1,86 @@
+EXERCICE 1 - ANATOMIE D'UNE URL
+
+PARTIE 1 - DÉCOMPOSER DES URL
+
+Indiquez « Aucun » lorsqu'un élément est absent.
+
+URL 1 : http://www.example.com/
+
+protocole : http 
+Hôte : ww.exemple.com 
+Port utilisé :80
+Chemin :/
+Paramètres décodés :
+Fragment :
+Éléments envoyés au serveur : / 
+
+URL 2 : http://localhost:3000/api/users?page=2&limit=20
+
+protocole :http
+Hôte :localhost
+Port utilisé :3000
+Chemin :api/users
+Paramètres décodés :page=2 et limit=20
+Fragment :
+Éléments envoyés au serveur :/api/users et ?page=2&limit=20
+
+URL 3 : https://shop.example.fr:8443/products/42?color=red&size=m#reviews
+
+protocole :https
+Hôte :shop.exemple.fr
+Port utilisé :8443
+Chemin :/products/42
+Paramètres décodés :color: red et size = m
+Fragment :#reviews
+Éléments envoyés au serveur :/products/42 et ?color=red&size=m
+
+URL 4 : https://api.example.com/v1/search?q=caf%C3%A9%20cr%C3%A8me&sort=-price
+
+protocole :https 
+Hôte :api.exemple.com
+Port utilisé :443
+Chemin :/v1/search
+Paramètres décodés :q=cafe créme sort = -price
+Fragment :
+Éléments envoyés au serveur :/v1/search et q=caf%C3%A9%20cr%C3%A8me&sort=-price
+
+
+
+PARTIE 2 - COMPARER DES ORIGINES
+
+Origine de référence : https://app.example.com
+
+URL 1 : https://app.example.com:443/dashboard
+Même origine (oui/non) :oui
+Justification :meme hote , Même protocole et meme Port
+
+URL 2 : http://app.example.com
+Même origine (oui/non) :non
+Justification :pas le même protocole
+
+URL 3 : https://api.example.com
+Même origine (oui/non) :non
+Justification :pas le même hôte 
+
+URL 4 : https://app.example.com:8443
+Même origine (oui/non) :non
+Justification :pas le même Port
+
+
+
+PARTIE 3 
+
+1. image.png
+https://example.com/blog/2026/image.png
+
+2. /image.png
+https://example.com/image.png
+
+3. ../image.png
+https://example.com/blog/image.png
+
+4. ?page=2
+https://example.com/blog/2026/article.html?page=2
+
+5. #comments
+https://example.com/blog/2026/article.html#comments
