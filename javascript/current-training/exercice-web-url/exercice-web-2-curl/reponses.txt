@@ -1,0 +1,187 @@
+1. Redirection HTTP vers HTTPS (http://github.com)
+
+Commande sans suivi :
+curl -i http://github.com
+
+Code initial : 301
+
+En-tête de redirection et URL cible :
+Location: https://github.com/
+
+Commande avec suivi :
+curl -sL -o /dev/null -w "%{http_code} %{num_redirects}\n" http://github.com
+
+Code final : 200
+Nombre de redirections : 1
+
+---------------------------------------------------------------------
+
+2. Comparer les types de contenu
+
+Commande pour /json :
+curl -I https://httpbin.org/json
+
+Content-Type : application/json
+
+Commande pour /html :
+curl -I https://httpbin.org/html
+
+Content-Type : text/html; charset=utf-8
+
+Différence :
+JSON renvoie des données structurées exploitables par un programme.
+HTML renvoie du contenu destiné à être affiché dans un navigateur.
+------------------------------------------------------------------
+
+3. Observer une requête avec curl -v
+
+Commande :
+curl -v https://httpbin.org/get
+
+Adresse IP contactée :
+44.209.237.184
+
+Version de TLS :
+Non relevée dans cette sortie.
+
+Ligne de requête :
+GET /get (confirmé par la réponse JSON)
+
+En-têtes envoyés :
+Accept: */*
+Host: httpbin.org
+User-Agent: curl/8.23.0
+
+Ligne de statut reçue :
+HTTP/1.1 200 OK
+--------------------------
+
+1. Requête GET avec paramètres
+
+Commande :
+curl -s -G https://httpbin.org/get --data-urlencode "city=Lyon" --data-urlencode "q=café crème"
+
+URL obtenue :
+https://httpbin.org/get?city=Lyon&q=caf%C3%A9%20cr%C3%A8me
+
+Paramètres reçus par le serveur :
+city = Lyon
+q = café crème
+
+
+------------------------------------------------------------------------
+
+2. Requête POST JSON
+
+Commande avec Content-Type: application/json :
+curl -s https://httpbin.org/post -H "Content-Type: application/json" -d '{"title": "Mon article", "published": false}'
+
+Champ json reçu :
+{"title":"Mon article","published":false}
+
+Commande sans Content-Type explicite :
+curl -s https://httpbin.org/post -d '{"title": "Mon article", "published": false}'
+
+Champ json reçu :
+null
+
+Où se trouve le contenu envoyé ?
+Dans le champ data de la réponse.
+
+Explication :
+Sans Content-Type: application/json, le serveur ne reconnaît pas
+le contenu envoyé comme du JSON.
+
+--------------------------------------------------------------------
+
+3. Authentification Bearer
+
+Commande sans jeton :
+curl -s -o /dev/null -w "%{http_code}\n" https://httpbin.org/bearer
+
+Code de statut : 401
+
+Commande avec jeton :
+curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer mon-jeton" https://httpbin.org/bearer
+
+Code de statut : 200
+
+Différence observée :
+Sans jeton, le serveur refuse la requête.
+Avec un jeton Bearer, le serveur accepte la requête.
+
+
+--------------------------------------------------------
+
+PARTIE 3 - UN SCRIPT DE VÉRIFICATION
+
+Le script check-url.sh permet de vérifier une ou plusieurs URL
+avec curl.
+
+Il affiche pour chaque URL :
+- Le code HTTP final.
+- Le type de contenu.
+- Le temps total de réponse.
+- Le nombre de redirections.
+- L'URL finale après redirection.
+
+TEST 1 : Aucune URL fournie
+Commande :
+bash check-url.sh
+
+Résultat :
+Affichage du message d'utilisation.
+Code de sortie : 2
+
+Observation :
+Le script vérifie le nombre d'arguments avec $#.
+S'il est égal à 0, le script s'arrête avec exit 2.
+
+TEST 2 : URL renvoyant une erreur HTTP 404
+Commande :
+bash check-url.sh https://httpbin.org/status/404
+
+Résultat :
+Code HTTP : 404
+Code de sortie : 1
+
+Observation :
+Le script détecte les codes HTTP supérieurs ou égaux à 400
+et définit exit_code à 1.
+
+TEST 3 : Domaine inaccessible
+Commande :
+bash check-url.sh https://domaine-inexistant-123.invalid
+
+Résultat :
+injoignable : https://domaine-inexistant-123.invalid
+Code de sortie : 1
+
+Observation :
+Lorsque curl échoue, le script affiche injoignable
+et continue son exécution.
+
+TEST 4 : Plusieurs URL dont une en erreur
+Commande :
+bash check-url.sh https://github.com https://httpbin.org/status/404 https://httpbin.org
+
+Résultat :
+Trois lignes de synthèse sont affichées.
+Code de sortie : 1
+
+Observation :
+Le script vérifie toutes les URL.
+Même si certaines fonctionnent, une seule erreur suffit
+pour que le code de sortie final soit 1.
+
+TEST 5 : Toutes les URL fonctionnent
+Commande :
+bash check-url.sh https://github.com https://httpbin.org
+
+Résultat :
+Les deux URL renvoient normalement un code HTTP 200.
+Code de sortie : 0
+
+Observation :
+Lorsque toutes les URL sont accessibles et renvoient
+un code inférieur à 400, le script se termine avec exit 0.
