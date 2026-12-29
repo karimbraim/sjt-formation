@@ -1,0 +1,48 @@
+EXERCICE 2 - ENQUÊTE DNS
+
+PARTIE 1 - INTERROGER LE DNS
+
+1. Adresses IPv4 et IPv6 de wikipedia.org
+Commande(s) :
+nslookup -type=A wikipedia.org / IPv4
+nslookup -type=AAAA wikipedia.org
+Résultat(s) obtenu(s) :
+Réponse ne faisant pas autorité :
+Nom :    wikipedia.org
+Address:  2a02:ec80:600:ed1a::1
+Interprétation :A corespond au IPv4v4 / AAAA corespond au IPv6
+
+2. Enregistrement de www.github.com et nom cible
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+3. Serveurs de courrier de gmail.com et signification des nombres
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+4. Serveurs DNS faisant autorité pour github.com
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+5. Enregistrement TXT commençant par v=spf1 sur github.com et son rôle
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+6. Comparaison du TTL de example.org entre deux interrogations
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+7. Comparaison du résolveur habituel, de Quad9 et de Cloudflare
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
+
+8. Parcours de résolution de wikipedia.org et trois niveaux de serveurs
+Commande(s) :
+Résultat(s) obtenu(s) :
+Interprétation :
