@@ -10,7 +10,7 @@ Résultat(s) obtenu(s) :
 Réponse ne faisant pas autorité :
 Nom :    wikipedia.org
 Address:  2a02:ec80:600:ed1a::1
-Interprétation :A corespond au IPv4v4 / AAAA corespond au IPv6
+Interprétation :A corespond au IPv4/ AAAA corespond au IPv6
 
 2. Enregistrement de www.github.com et nom cible
 Commande(s) :
